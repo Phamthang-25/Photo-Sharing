@@ -20,7 +20,7 @@ router.post('/login', async (req, res) => {
         }
 
         if (user.password !== password) {
-            res.status(400).json({ message: 'Wrong username or password' });
+            return res.status(400).json({ message: 'Wrong username or password' });
         }
 
         req.session.user = {
@@ -36,7 +36,7 @@ router.post('/login', async (req, res) => {
                 return res.status(500).json({ message: 'Server error' });
             }
             res.status(200).json({
-                _id: user._id,
+                _id: user._id.toString(),
                 first_name: user.first_name,
                 last_name: user.last_name
             });
@@ -49,6 +49,11 @@ router.post('/login', async (req, res) => {
         res.status(500).json({ message: 'Server error' })
     }
 })
+
+router.get('/me', (req, res) => {
+    if (!req.session?.user) return res.status(401).json({ message: 'Not authenticated' });
+    res.status(200).json(req.session.user);
+});
 
 //Logout api
 router.post('/logout', (req, res) => {

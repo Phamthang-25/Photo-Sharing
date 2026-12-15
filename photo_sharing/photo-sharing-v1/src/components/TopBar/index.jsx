@@ -1,7 +1,6 @@
 import React from "react";
 import { AppBar, Toolbar, Typography, Button } from "@mui/material";
-import { useLocation, useNavigate } from "react-router-dom";
-import models from "../../modelData/models";
+import { useNavigate } from "react-router-dom";
 import axios from "axios"
 import "./styles.css";
 import UploadPhoto from "../UploadPhoto";
@@ -11,7 +10,6 @@ import UploadPhoto from "../UploadPhoto";
  */
 function TopBar({ user, onLogout }) {
   const navigate = useNavigate();
-  const location = useLocation();
 
   const handleLogout = async () => {
     try {
@@ -20,13 +18,14 @@ function TopBar({ user, onLogout }) {
       navigate('/login')
     }
     catch (error) {
+      onLogout();
+      navigate('/login');
       console.error('Logout failed:', error);
     }
   }
 
   const handleUploadSuccess = (userId) => {
-    window.location.href = `#/photos/${userId}`;
-    window.location.reload();
+    navigate(`/photos/${userId}`);
   };
 
   return (

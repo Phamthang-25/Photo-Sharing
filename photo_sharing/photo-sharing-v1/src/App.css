@@ -8,6 +8,11 @@
   overflow-y: auto;
 }
 
+@media (max-width: 600px) {
+  .main-topbar-buffer { margin-top: 62px; }
+  .main-grid-item { height: auto; min-height: calc(100vh - 80px); padding: 12px; }
+}
+
 .main-grid-item::-webkit-scrollbar {
   width: 8px;
 }

@@ -61,7 +61,7 @@ router.put("/:id", async (req, res) => {
         return res.status(401).json({ message: 'Authorization required' });
     }
 
-    if (req.params.id !== req.session.user._id) {
+    if (req.params.id !== req.session.user._id.toString()) {
         return res.status(403).json({ message: 'You can only edit your own profile' });
     }
 

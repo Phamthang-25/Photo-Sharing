@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import axios from "axios";
 import { TextField, Button, Typography, Box, Paper, Grid, Alert } from "@mui/material";
 import './styles.css';
-import { use } from "react";
 
 function LoginRegister({ onLogin }) {
 
@@ -25,6 +24,7 @@ function LoginRegister({ onLogin }) {
     const [regOccupation, setOccupation] = useState('')
     const [regError, setRegError] = useState('')
     const [regSuccess, setRegSuccess] = useState('')
+    const [submitting, setSubmitting] = useState(false)
 
 
     //Login handler
@@ -32,6 +32,7 @@ function LoginRegister({ onLogin }) {
         e.preventDefault();
         setLoginError('')
         setRegSuccess('')
+        setSubmitting(true)
 
         try {
             const response = await axios.post(
@@ -43,6 +44,8 @@ function LoginRegister({ onLogin }) {
         }
         catch (error) {
             setLoginError(error.response?.data?.message || 'Login failed');
+        } finally {
+            setSubmitting(false)
         }
     }
 
@@ -50,6 +53,7 @@ function LoginRegister({ onLogin }) {
     const handleRegister = async (e) => {
         e.preventDefault();
         setRegError('')
+        setRegSuccess('')
 
         if (regPassword !== regPasswordConfirm) {
             setRegError('Password do not match');
@@ -62,7 +66,7 @@ function LoginRegister({ onLogin }) {
         }
 
         try {
-            const response = await axios.post('/api/register', {
+            await axios.post('/api/register', {
                 login_name: regLoginName,
                 password: regPassword,
                 first_name: regFirstName,
@@ -73,6 +77,7 @@ function LoginRegister({ onLogin }) {
             })
 
             setRegSuccess('User created!')
+            setShowRegister(false)
 
             setLoginName('')
             setLogginPassword('')
@@ -124,12 +129,13 @@ function LoginRegister({ onLogin }) {
                                     {loginError}
                                 </Alert>
                             )}
-                            <Button
+                                <Button
                                 type="submit"
                                 fullWidth
                                 variant="contained"
-                                size="large">
-                                Login
+                                size="large"
+                                disabled={submitting}>
+                                {submitting ? 'Signing in...' : 'Login'}
                             </Button>
 
                             {/* An dang ky */}

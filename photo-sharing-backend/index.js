@@ -22,8 +22,8 @@ app.set("trust proxy", 1);
 app.use(
   cors({
     origin: (origin, cb) => {
-      // cho phép cả trường hợp request không có Origin (Postman/server-to-server)
-      cb(null, origin || true);
+      const allowed = !origin || ['http://localhost:3000', 'http://127.0.0.1:3000'].includes(origin);
+      cb(allowed ? null : new Error('Origin not allowed'), allowed ? origin || true : false);
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],

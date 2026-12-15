@@ -42,7 +42,7 @@ router.delete('/:comment_id', async (req, res) => {
         if (!comment) {
             return res.status(404).json({message: 'Comment not found'});
         }
-        if (comment.user_id.toString() !== req.session.user._id) {
+        if (comment.user_id.toString() !== req.session.user._id.toString()) {
             return res.status(403).json({message: 'You can only delete your own comments'});
         }
         await Comment.findByIdAndDelete(req.params.comment_id);
@@ -65,7 +65,7 @@ router.put('/:comment_id', async (req, res) => {
         if (!oldComment) {
             return res.status(404).json({message: 'Comment not found'});
         }
-        if (oldComment.user_id.toString() !== req.session.user._id) {
+        if (oldComment.user_id.toString() !== req.session.user._id.toString()) {
             return res.status(403).json({message: 'You can only edit your own comments'});
         }
         oldComment.comment = comment;
