@@ -15,7 +15,8 @@ router.post("/register", async(req, res) => {
         occupation
     } = req.body
 
-    if (!login_name || !password || !first_name || !last_name) {
+    const requiredFields = [login_name, password, first_name, last_name];
+    if (requiredFields.some((value) => typeof value !== 'string' || !value.trim())) {
         return res.status(400).json({
             message: 'Please provide all required fields!'
         })
@@ -29,10 +30,10 @@ router.post("/register", async(req, res) => {
         }
 
         const newUser = new User({
-            login_name: login_name,
+            login_name: login_name.trim(),
             password: password,
-            first_name: first_name,
-            last_name: last_name,
+            first_name: first_name.trim(),
+            last_name: last_name.trim(),
             location: location || ' ',
             description: description || ' ',
             occupation: occupation || ' '

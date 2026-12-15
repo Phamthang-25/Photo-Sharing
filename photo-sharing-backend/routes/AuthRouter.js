@@ -57,6 +57,9 @@ router.get('/me', (req, res) => {
 
 //Logout api
 router.post('/logout', (req, res) => {
+    if (!req.session?.user) {
+        return res.status(400).json({ message: 'No user is logged in' });
+    }
     req.session.destroy((error) => {
         if (error) {
             return res.status(500).json({ message: 'Logout failed' });

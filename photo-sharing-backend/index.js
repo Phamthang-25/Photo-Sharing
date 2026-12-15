@@ -54,9 +54,12 @@ app.use("/images", express.static(path.resolve(__dirname, "public", "images")));
 
 app.use("/admin", AuthRouter);
 app.use("/api", RegisterRouter);
+app.use("/user", RegisterRouter);
 app.use("/api/commentsOfPhoto", requireLogin, CommentRouter);
+app.use("/commentsOfPhoto", requireLogin, CommentRouter);
 app.use("/api/user", requireLogin, UserRouter);
 app.use("/api/photo", requireLogin, PhotoRouter);
+app.use("/photos", requireLogin, PhotoRouter);
 
 app.get("/", (req, res) => {
   res.send({ message: "Hello from photo-sharing app API!" });
