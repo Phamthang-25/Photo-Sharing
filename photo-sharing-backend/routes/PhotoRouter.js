@@ -11,7 +11,7 @@ const router = express.Router();
 //Config multer de upload anh
 const imagesDir = path.join(
   __dirname,
-  "../../../photo-sharing/photo-sharing-v1/public/images"
+  "../../photo_sharing/photo-sharing-v1/public/images"
 );
 
 // Tạo thư mục nếu chưa tồn tại

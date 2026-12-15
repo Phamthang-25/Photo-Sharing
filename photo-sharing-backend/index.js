@@ -49,8 +49,11 @@ app.use(
 
 app.use(express.json());
 
-// 4) Serve ảnh tĩnh (nên dùng path.resolve cho chắc)
-app.use("/images", express.static(path.resolve(__dirname, "public", "images")));
+// 4) Serve ảnh tĩnh
+app.use(
+  "/images",
+  express.static(path.resolve(__dirname, "..", "photo_sharing", "photo-sharing-v1", "public", "images"))
+);
 
 app.use("/admin", AuthRouter);
 app.use("/api", RegisterRouter);
